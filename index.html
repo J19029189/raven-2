@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Raven ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'Quicksand',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#FFF9C4,#FAF7E3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.background-hearts span{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:rgba(255,122,162,0.25);
+    transform:rotate(45deg);
+    animation:float 10s linear infinite;
+}
+
+.background-hearts span::before,
+.background-hearts span::after{
+    content:'';
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:rgba(255,122,162,0.25);
+    border-radius:50%;
+}
+
+.background-hearts span::before{top:-10px;left:0}
+.background-hearts span::after{left:-10px;top:0}
+
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(45deg);opacity:0}
+    10%{opacity:1}
+    100%{transform:translateY(-10vh) rotate(45deg);opacity:0}
+}
+
+.card{
+    background:rgba(255,255,255,0.4);
+    backdrop-filter:blur(15px);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    animation:fadeIn 1.5s ease;
+}
+
+h1{font-size:28px;margin-bottom:10px}
+p{font-size:16px;margin-bottom:20px}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff7aa2;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 5px 15px rgba(255,122,162,0.4);
+}
+
+.hidden{display:none}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-hearts"></div>
+
+<div class="card" id="screen1">
+    <h1>Hi Raven 💕</h1>
+    <p>I made something special for you...</p>
+    <button onclick="next()">Open It</button>
+</div>
+
+<div class="card hidden" id="screen2">
+    <h1>You make my world softer 🌸</h1>
+    <p>Every day with you feels lighter and warmer.</p>
+    <button onclick="next2()">Continue</button>
+</div>
+
+<div class="card hidden" id="screen3">
+    <h1>So Raven... 💖</h1>
+    <p>Will you be my Valentine?</p>
+    <button onclick="celebrate()">Yes 💘</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b67db.mp3">
+</audio>
+
+<script>
+const heartsContainer=document.querySelector('.background-hearts');
+
+for(let i=0;i<20;i++){
+    const span=document.createElement('span');
+    span.style.left=Math.random()*100+'%';
+    span.style.animationDuration=(5+Math.random()*5)+'s';
+    span.style.animationDelay=Math.random()*5+'s';
+    heartsContainer.appendChild(span);
+}
+
+function next(){
+    document.getElementById('screen1').classList.add('hidden');
+    document.getElementById('screen2').classList.remove('hidden');
+    document.getElementById('music').play();
+}
+
+function next2(){
+    document.getElementById('screen2').classList.add('hidden');
+    document.getElementById('screen3').classList.remove('hidden');
+}
+
+function celebrate(){
+    alert("Yay 💕 I’m the luckiest person to have you, Raven.");
+}
+</script>
+
+</body>
+</html>
